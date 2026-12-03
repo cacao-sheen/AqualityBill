@@ -45,6 +45,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [toastVisible, setToastVisible] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
+  // Opening /iot/preview makes the sidebar's IoT link point at it for the rest
+  // of this browser tab. Other tabs, devices and admins keep the live page, and
+  // "View live readings" on the preview switches this tab back.
+  const [iotPreview, setIotPreview] = useState(false)
+  useEffect(() => {
+    if (pathname === '/iot/preview') sessionStorage.setItem('iotPreview', '1')
+    setIotPreview(sessionStorage.getItem('iotPreview') === '1')
+  }, [pathname])
+
   // Close the mobile menu whenever the page changes
   useEffect(() => {
     setMobileNavOpen(false)
@@ -211,11 +220,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </div>
       <nav className="flex-1 px-4 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
-          const active = pathname === item.href
+          const href = item.href === '/iot' && iotPreview ? '/iot/preview' : item.href
+          const active = pathname === item.href || pathname === href
           return (
             <Link
               key={item.label}
-              href={item.href}
+              href={href}
               onClick={() => setMobileNavOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 lg:py-2 rounded-lg text-sm font-medium transition-colors ${
                 active
