@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import AppShell from '@/components/AppShell'
 import { AlertTriangle, Droplets, Thermometer } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
@@ -232,7 +233,14 @@ export default function IoTMonitoring({ preview = false }: { preview?: boolean }
         <div>
           <div className="flex flex-wrap items-center justify-between gap-1 mb-4">
             <p className="text-sm text-slate-500 dark:text-slate-400">{preview ? 'Final output preview' : 'Real-time System Overview'}</p>
-            <p className="text-xs text-slate-400 dark:text-slate-500">Last updated: {formatTimestamp(latest?.timestamp)}</p>
+            <p className="text-xs text-slate-400 dark:text-slate-500">
+              {preview && (
+                <Link href="/iot" onClick={() => sessionStorage.removeItem('iotPreview')} className="mr-3 underline">
+                  View live readings
+                </Link>
+              )}
+              Last updated: {formatTimestamp(latest?.timestamp)}
+            </p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
