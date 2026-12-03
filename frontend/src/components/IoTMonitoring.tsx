@@ -231,7 +231,7 @@ export default function IoTMonitoring({ preview = false }: { preview?: boolean }
 
         <div>
           <div className="flex flex-wrap items-center justify-between gap-1 mb-4">
-            <p className="text-sm text-slate-500 dark:text-slate-400">{preview ? 'Final output preview · sample data' : 'Real-time System Overview'}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{preview ? 'Final output preview' : 'Real-time System Overview'}</p>
             <p className="text-xs text-slate-400 dark:text-slate-500">Last updated: {formatTimestamp(latest?.timestamp)}</p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
